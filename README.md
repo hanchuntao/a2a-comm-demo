@@ -1,6 +1,6 @@
-# Agent Protocol
+# a2a-comm-demo
 
-Agent 间通信协议参考实现 —— 基于发布/订阅模式的多 Agent 协作框架，支持 LLM 驱动决策与规则降级双路径。
+Agent-to-Agent 通信协议演示 —— 基于发布/订阅模式的多 Agent 协作框架，支持 LLM 驱动决策与规则降级双路径。
 
 ## 架构概览
 
@@ -130,7 +130,7 @@ python examples/full_workflow.py
 
 ```
 ============================================================
-  Agent Protocol - 完整多 Agent 协作工作流演示
+  a2a-comm-demo - 完整多 Agent 协作工作流演示
 ============================================================
 
 [Setup] Agent 实例已创建

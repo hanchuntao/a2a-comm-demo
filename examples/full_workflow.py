@@ -37,7 +37,7 @@ def load_config(config_path: str) -> dict:
 
 def print_banner():
     print("\n" + "=" * 60)
-    print("  Agent Protocol - 完整多 Agent 协作工作流演示")
+    print("  a2a-comm-demo - 完整多 Agent 协作工作流演示")
     print("=" * 60)
     print()
 
