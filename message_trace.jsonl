@@ -1,0 +1,2 @@
+{"message_id": "msg_52d5cbcfb87d", "trace_id": "ticket_T4821_e1682ab6", "ticket_id": "T4821", "type": "event", "intent": "ticket.received", "sender": "system", "recipient": null, "parent": null, "logged_at": "2026-07-04T14:56:36.457124+00:00"}
+{"message_id": "msg_4e5dc2d34b1a", "trace_id": "ticket_T4821_2ed21280", "ticket_id": "T4821", "type": "event", "intent": "ticket.received", "sender": "system", "recipient": null, "parent": null, "logged_at": "2026-07-04T14:57:33.440131+00:00"}

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a2a-comm-demo"
+version = "1.0.0"
+description = "Agent 间通信协议参考实现 — 基于发布/订阅模式的多 Agent 协作框架"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml",
+]
+license = {text = "MIT"}
+readme = "README.md"

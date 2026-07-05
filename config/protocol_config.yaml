@@ -1,0 +1,88 @@
+# config/protocol_config.yaml
+# Agent 通信协议全局配置
+
+protocol:
+  version: "1.0"
+  default_ttl_seconds: 900        # 消息默认 15 分钟过期
+  default_deadline_ms: 30000      # 定向消息默认 30 秒超时
+
+security:
+  confidential_no_broadcast: true  # CONFIDENTIAL 消息禁止广播
+  default_visibility: internal
+  default_sensitivity: normal
+
+logging:
+  trace_file: "message_trace.jsonl"
+  console_output: true
+
+# --- LLM 配置 (可选) ---
+# 不配置 api_key 时 Agent 使用内置规则逻辑降级
+llm:
+  provider: "openai_compatible"
+  base_url: "https://api.openai.com/v1"  # 可改为本地/私有模型地址
+  api_key: "${LLM_API_KEY}"               # 从环境变量 LLM_API_KEY 读取
+  model: "gpt-4o-mini"
+  temperature: 0.1
+  max_tokens: 2048
+
+subscription:
+  max_subscriptions_per_agent: 20  # 防止订阅过多导致性能下降
+
+# --- 工作流定义 (供 Orchestrator 使用) ---
+# 定义标准工单处理链路: 客服 -> 质检 -> [补充事实] -> [审批] -> 执行
+workflow:
+  default_timeout_ms: 30000
+  max_retries: 1
+  stages:
+    - name: classify
+      agent: orchestrator
+      next: draft
+    - name: draft
+      agent: support_agent
+      next: review
+    - name: review
+      agent: quality_agent
+      on_low: execute
+      on_medium: collect_facts
+      on_high: approval
+    - name: collect_facts
+      agent: execution_agent
+      next: review
+    - name: approval
+      agent: approval_agent
+      on_granted: execute
+      on_denied: resolved
+    - name: execute
+      agent: execution_agent
+      next: resolved
+    - name: resolved
+      agent: orchestrator
+      next: null
+
+agents:
+  - id: orchestrator
+    role: orchestrator
+    subscriptions:
+      - topics: ["ticket.received", "fact.invalidated"]
+  - id: support_agent
+    role: support
+    subscriptions:
+      - topics: ["draft.created"]
+  - id: quality_agent
+    role: quality
+    subscriptions:
+      - topics: ["review_reply_risk"]
+  - id: execution_agent
+    role: execution
+    subscriptions:
+      - topics: ["task.request", "task.cancelled"]
+        filters: {}
+        projection: ["ticket_id", "action", "params"]
+  - id: approval_agent
+    role: approval
+    subscriptions:
+      - topics: ["action.preview", "risk.escalated"]
+        filters:
+          risk_level: ["high"]
+          action_type: ["refund", "coupon", "close_ticket"]
+        projection: ["ticket_id", "proposed_action", "risk_level", "evidence_refs"]
