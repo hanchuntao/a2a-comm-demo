@@ -1,16 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 41b1ca04b8a988d8362f0617c7907a58_6528964b77c111f1a8895254002afed2
-    ReservedCode1: NsxLapMdEWiv4zC3SRT1OfQyFhenHH8yapQyLfq5PTMkNm8EBG9nuUSaUblRQcygKGsE3odq+zBe1x1+wj2WZ1qTffoRsL1ZofahhPX3i0Fvbx4L4wtoyFt5voDF7/uk/pdmtGGRT6QAdYaQMPlpbBflqKu9LrCBOeidfofPahuEinepxSPdFpGvmSM=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 41b1ca04b8a988d8362f0617c7907a58_6528964b77c111f1a8895254002afed2
-    ReservedCode2: NsxLapMdEWiv4zC3SRT1OfQyFhenHH8yapQyLfq5PTMkNm8EBG9nuUSaUblRQcygKGsE3odq+zBe1x1+wj2WZ1qTffoRsL1ZofahhPX3i0Fvbx4L4wtoyFt5voDF7/uk/pdmtGGRT6QAdYaQMPlpbBflqKu9LrCBOeidfofPahuEinepxSPdFpGvmSM=
----
-
-
-
 # Agent Protocol
 
 Agent 间通信协议参考实现 —— 基于发布/订阅模式的多 Agent 协作框架，支持 LLM 驱动决策与规则降级双路径。
